@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petglow Mosquera | Peluquería para Mascotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FFF8F0;
+      --warm-white: #FFFCF7;
+      --amber: #F5A623;
+      --amber-light: #FFD580;
+      --rose: #F08080;
+      --rose-light: #FFD6D6;
+      --teal: #3DBDA6;
+      --teal-dark: #2A9B87;
+      --brown: #5C3D2E;
+      --brown-light: #8B6145;
+      --charcoal: #2C2C2C;
+      --gray: #7A7A7A;
+      --gray-light: #F5F0EB;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(255,248,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(245,166,35,0.18);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(92,61,46,.10); }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo-img {
+      height: 52px; width: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--brown-light);
+      font-size: .88rem; font-weight: 500; letter-spacing: .5px; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: #fff;
+      border: none; border-radius: 50px; padding: 10px 24px;
+      font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--brown); border-radius: 2px; transition: .3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 60px 60px;
+      position: relative;
+      overflow: hidden;
+      background: var(--warm-white);
+    }
+
+    .hero-bg-shapes {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .shape-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .12;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+    .shape-circle:nth-child(1) { width: 500px; height: 500px; background: var(--amber); top: -100px; right: -100px; animation-delay: 0s; }
+    .shape-circle:nth-child(2) { width: 300px; height: 300px; background: var(--teal); bottom: -50px; left: 10%; animation-delay: 2s; }
+    .shape-circle:nth-child(3) { width: 180px; height: 180px; background: var(--rose); top: 30%; left: 55%; animation-delay: 4s; }
+
+    @keyframes floatBob {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.03); }
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--rose-light); color: var(--rose);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeSlideUp .7s ease both;
+    }
+    .hero-badge::before { content: '🐾'; font-size: 1rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 20px;
+      animation: fadeSlideUp .8s ease .1s both;
+    }
+    h1 em { font-style: italic; color: var(--teal); }
+
+    .hero-sub {
+      font-size: 1.08rem; color: var(--gray); line-height: 1.7;
+      max-width: 420px; margin-bottom: 36px;
+      font-weight: 300;
+      animation: fadeSlideUp .8s ease .2s both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeSlideUp .8s ease .3s both;
+    }
+    .btn-primary {
+      background: var(--teal); color: #fff;
+      border: none; border-radius: 50px; padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(61,189,166,.3);
+    }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(61,189,166,.4); }
+    .btn-secondary {
+      background: transparent; color: var(--brown);
+      border: 2px solid var(--amber); border-radius: 50px; padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-secondary:hover { background: var(--amber-light); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      animation: fadeSlideUp .8s ease .4s both;
+    }
+    .stat { text-align: left; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--brown);
+      line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--gray); text-transform: uppercase; letter-spacing: .8px; margin-top: 4px; }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeSlideUp .9s ease .15s both;
+    }
+    .hero-card-stack { position: relative; width: 340px; height: 400px; }
+
+    .paw-bg {
+      width: 320px; height: 380px;
+      background: linear-gradient(135deg, var(--amber-light) 0%, var(--rose-light) 100%);
+      border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+      position: absolute; top: 10px; left: 10px;
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+    @keyframes morphBlob {
+      0%,100% { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; }
+      33% { border-radius: 60% 40% 45% 55% / 55% 60% 40% 45%; }
+      66% { border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%; }
+    }
+
+    .hero-emoji-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 8rem; z-index: 2;
+      filter: drop-shadow(0 8px 20px rgba(92,61,46,.15));
+      animation: floatBob 4s ease-in-out infinite;
+    }
+
+    .floating-badge {
+      position: absolute; background: #fff;
+      border-radius: 20px; padding: 10px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      display: flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 500; color: var(--charcoal);
+      z-index: 3;
+      animation: floatBob 5s ease-in-out infinite;
+    }
+    .floating-badge:nth-child(3) { top: 20px; right: -10px; animation-delay: 1s; }
+    .floating-badge:nth-child(4) { bottom: 60px; left: -20px; animation-delay: 2.5s; }
+    .floating-badge:nth-child(5) { bottom: 20px; right: 10px; animation-delay: .5s; }
+    .badge-icon { font-size: 1.3rem; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── WAVY DIVIDER ─── */
+    .wave-divider { display: block; width: 100%; line-height: 0; }
+    .wave-divider svg { display: block; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 90px 60px; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .75rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 12px;
+    }
+    .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--teal); border-radius: 2px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--brown);
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { font-size: 1rem; color: var(--gray); max-width: 520px; line-height: 1.7; font-weight: 300; }
+
+    /* ─── ABOUT STRIP ─── */
+    #about {
+      background: var(--teal);
+      padding: 60px;
+      display: flex; align-items: center; justify-content: center; gap: 80px;
+      flex-wrap: wrap;
+    }
+    .about-item { text-align: center; color: #fff; }
+    .about-item-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+    .about-item-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .about-item-text { font-size: .88rem; opacity: .85; line-height: 1.6; max-width: 180px; font-weight: 300; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--warm-white); }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 28px; padding: 36px 30px;
+      border: 1.5px solid transparent;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--amber-light), transparent);
+      opacity: 0; transition: opacity .3s;
+      border-radius: inherit;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: var(--amber); box-shadow: 0 16px 40px rgba(245,166,35,.2); }
+    .service-card:hover::before { opacity: .35; }
+
+    .service-icon { font-size: 2.8rem; margin-bottom: 18px; display: block; }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--brown);
+      margin-bottom: 10px;
+    }
+    .service-desc { font-size: .9rem; color: var(--gray); line-height: 1.65; font-weight: 300; }
+    .service-tag {
+      display: inline-block; margin-top: 16px;
+      background: var(--rose-light); color: var(--rose);
+      border-radius: 50px; padding: 4px 14px;
+      font-size: .75rem; font-weight: 600;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews { background: var(--gray-light); }
+    .reviews-header { text-align: center; margin-bottom: 56px; }
+    .stars-summary {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 16px;
+    }
+    .big-stars { font-size: 1.6rem; letter-spacing: 2px; }
+    .star-score { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--brown); }
+    .star-label { font-size: .85rem; color: var(--gray); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .review-card {
+      background: #fff; border-radius: 24px; padding: 30px 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.1); }
+    .review-quote {
+      position: absolute; top: 20px; right: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; line-height: 1; color: var(--amber-light);
+      font-weight: 900;
+    }
+    .review-stars { font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text { font-size: .92rem; color: var(--charcoal); line-height: 1.72; font-weight: 300; font-style: italic; margin-bottom: 20px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 1rem; flex-shrink: 0;
+    }
+    .reviewer-name { font-weight: 500; font-size: .9rem; color: var(--brown); }
+    .reviewer-meta { font-size: .78rem; color: var(--gray); }
+    .review-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--gray-light); border-radius: 6px; padding: 3px 10px;
+      font-size: .72rem; color: var(--gray); margin-top: 4px;
+    }
+
+    /* ─── HORARIO ─── */
+    #horario { background: var(--cream); }
+    .horario-wrap {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .schedule-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .schedule-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--warm-white); border-radius: 14px; padding: 14px 20px;
+      border-left: 4px solid var(--teal);
+      transition: transform .2s;
+    }
+    .schedule-item:hover { transform: translateX(4px); }
+    .schedule-item.sunday { border-left-color: var(--rose); }
+    .schedule-day { font-weight: 500; font-size: .9rem; color: var(--brown); }
+    .schedule-time { font-size: .85rem; color: var(--gray); background: var(--gray-light); border-radius: 20px; padding: 4px 12px; }
+
+    .horario-note {
+      background: linear-gradient(135deg, var(--amber-light), var(--rose-light));
+      border-radius: 24px; padding: 32px;
+      text-align: center;
+    }
+    .horario-note-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+    .horario-note-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); font-weight: 700; margin-bottom: 8px; }
+    .horario-note-text { font-size: .9rem; color: var(--brown-light); line-height: 1.6; font-weight: 300; }
+    .horario-note .btn-primary { margin-top: 20px; }
+
+    /* ─── CONTACTO / MAPA ─── */
+    #contacto { background: var(--brown); padding: 90px 60px; }
+    .contacto-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+    }
+    .contacto-info .section-tag { color: var(--amber); }
+    .contacto-info .section-tag::before { background: var(--amber); }
+    .contacto-info .section-title { color: var(--cream); }
+    .contacto-info .section-sub { color: rgba(255,248,240,.65); }
+
+    .contact-items { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 20px; border-radius: 16px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      transition: background .2s;
+    }
+    .contact-item:hover { background: rgba(255,255,255,.12); }
+    .contact-item-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-item-label { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--amber); font-weight: 600; margin-bottom: 4px; }
+    .contact-item-value { font-size: .95rem; color: var(--cream); font-weight: 300; line-height: 1.5; }
+
+    .wa-btn-contact {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      border-radius: 50px; padding: 14px 28px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      text-decoration: none; margin-top: 28px;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 8px 24px rgba(37,211,102,.3);
+    }
+    .wa-btn-contact:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+    .map-wrapper {
+      border-radius: 28px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      height: 380px;
+    }
+    .map-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      padding: 40px 60px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.4); }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 62px; height: 62px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 28px rgba(37,211,102,.45);
+      text-decoration: none; font-size: 2rem;
+      transition: transform .2s, box-shadow .2s;
+      animation: pulsePaw 2.5s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(37,211,102,.6); animation: none; }
+    .wa-float-tooltip {
+      position: absolute; right: 74px; top: 50%; transform: translateY(-50%);
+      background: var(--charcoal); color: #fff;
+      border-radius: 10px; padding: 6px 14px;
+      font-size: .8rem; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .wa-float:hover .wa-float-tooltip { opacity: 1; }
+
+    @keyframes pulsePaw {
+      0%,100% { box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+      50% { box-shadow: 0 8px 28px rgba(37,211,102,.45), 0 0 0 14px rgba(37,211,102,.1); }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      nav.open .nav-links {
+        display: flex; flex-direction: column;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--warm-white);
+        padding: 24px 32px;
+        border-bottom: 1.5px solid rgba(245,166,35,.15);
+        gap: 20px; align-items: flex-start; z-index: 99;
+        box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      }
+      nav.open .nav-links a { font-size: 1rem; }
+      nav.open .nav-cta { display: inline-block; margin-top: 8px; }
+
+      #hero { grid-template-columns: 1fr; padding: 100px 28px 60px; text-align: center; gap: 48px; }
+      .hero-sub { margin: 0 auto 36px; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+
+      #about { gap: 40px; padding: 50px 28px; }
+      section { padding: 70px 28px; }
+      .horario-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .contacto-inner { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: center; text-align: center; padding: 32px 24px; }
+      footer > div { align-items: center !important; text-align: center !important; }
+      .map-wrapper { height: 280px; border-radius: 18px; }
+      .contacto-info .wa-btn-contact { width: 100%; justify-content: center; }
+      #contacto > div { padding: 60px 24px; }
+      .hero-ctas { justify-content: center; }
+      .hero-ctas .btn-primary, .hero-ctas .btn-secondary { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 400px) {
+      .hero-ctas .btn-primary, .hero-ctas .btn-secondary { font-size: .9rem; padding: 13px 20px; }
+      .schedule-item { flex-direction: column; gap: 6px; align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SVG WA icon */
+    .wa-icon { width: 30px; height: 30px; fill: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="data:image/jpeg;base64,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" alt="Petglow Logo" class="nav-logo-img" />
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#reviews">Reseñas</a></li>
+      <li><a href="#horario">Horario</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <a href="https://wa.me/573143819089?text=Hola%2C%20quiero%20agendar%20un%20ba%C3%B1o%20para%20mi%20mascota%20%F0%9F%90%BE" class="nav-cta" target="_blank">Reservar Cita</a>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape-circle"></div>
+      <div class="shape-circle"></div>
+      <div class="shape-circle"></div>
+    </div>
+
+    <div class="hero-content">
+      <div style="margin-bottom:20px;animation:fadeSlideUp .6s ease both;">
+        <img src="data:image/jpeg;base64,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" alt="Petglow Logo" style="width:90px;height:90px;border-radius:50%;object-fit:cover;box-shadow:0 8px 24px rgba(92,61,46,.18);" />
+      </div>
+      <div class="hero-badge">Mosquera, Cundinamarca</div>
+      <h1>Tu mascota merece <em>brillar</em> siempre 🐾</h1>
+      <p class="hero-sub">En Petglow los tratamos con el amor y la paciencia que se merecen. Grooming profesional, productos premium y un trato familiar que se nota desde el primer momento.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/573143819089?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota%20%F0%9F%90%BE" class="btn-primary" target="_blank">
+          🗓️ Agendar Cita
+        </a>
+        <a href="#reviews" class="btn-secondary">⭐ Ver Reseñas</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">5.0</div>
+          <div class="stat-label">Estrellas Google</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Recomendado</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">❤️</div>
+          <div class="stat-label">Con amor real</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="paw-bg"></div>
+        <span class="hero-emoji-center">🐶</span>
+        <div class="floating-badge"><span class="badge-icon">✂️</span> Corte profesional</div>
+        <div class="floating-badge"><span class="badge-icon">🛁</span> Baño & spa</div>
+        <div class="floating-badge"><span class="badge-icon">💅</span> Uñas perfectas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div id="about" class="reveal">
+    <div class="about-item">
+      <span class="about-item-icon">🤝</span>
+      <div class="about-item-title">Trato Humano</div>
+      <p class="about-item-text">Paciencia, amor y respeto para cada mascota, como si fuera de la familia.</p>
+    </div>
+    <div class="about-item">
+      <span class="about-item-icon">✨</span>
+      <div class="about-item-title">Productos Premium</div>
+      <p class="about-item-text">Shampoos de alta calidad que dejan el pelaje suave, brillante y con olor delicioso.</p>
+    </div>
+    <div class="about-item">
+      <span class="about-item-icon">👀</span>
+      <div class="about-item-title">Puedes Quedarte</div>
+      <p class="about-item-text">Si quieres, acompañas a tu perrito durante el baño. Aquí eres bienvenido.</p>
+    </div>
+    <div class="about-item">
+      <span class="about-item-icon">💰</span>
+      <div class="about-item-title">Precio Justo</div>
+      <p class="about-item-text">Excelente calidad a un precio que vale cada centavo. Tus perritos lo merecen.</p>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-tag">Lo que ofrecemos</div>
+      <h2 class="section-title">Servicios de Grooming 🛁</h2>
+      <p class="section-sub">Todo lo que tu mascota necesita para verse y sentirse increíble, en un solo lugar lleno de amor.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🛁</span>
+        <div class="service-name">Baño & Secado</div>
+        <p class="service-desc">Baño completo con productos premium, secado profesional y cepillado. Tu mascota saldrá oliendo increíble por días.</p>
+        <span class="service-tag">⭐ Más popular</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Corte de Pelo</div>
+        <p class="service-desc">Corte personalizado según la raza y preferencia. Incluye corte de cara, patas y cola con técnica profesional.</p>
+        <span class="service-tag">Incluye en baño</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💅</span>
+        <div class="service-name">Corte de Uñas</div>
+        <p class="service-desc">Corte preciso y sin dolor. Nuestros clientes destacan que a sus mascotas no las lastiman. Especializados en razas difíciles como el Pug.</p>
+        <span class="service-tag">Sin dolor</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🐾</span>
+        <div class="service-name">Spa Completo</div>
+        <p class="service-desc">Tratamiento integral: baño, corte, uñas, limpieza de orejas y aromaterapia. El paquete premium para consentir a tu mascota.</p>
+        <span class="service-tag">Pack completo</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🐩</span>
+        <div class="service-name">Razas Especiales</div>
+        <p class="service-desc">Experiencia con Pugs, Bulldogs y razas de pelaje especial que no todos los groomers saben manejar correctamente.</p>
+        <span class="service-tag">Especialistas</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🐶</span>
+        <div class="service-name">Primer Baño Cachorros</div>
+        <p class="service-desc">Primera experiencia de grooming con toda la paciencia del mundo. Lo hacemos fácil y positivo para que tu cachorro ame venir.</p>
+        <span class="service-tag">Con mucho amor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER WAVE -->
+  <div class="wave-divider" style="background:var(--warm-white)">
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:50px;">
+      <path d="M0,0 C360,50 1080,0 1440,50 L1440,0 L0,0 Z" fill="#F5F0EB"/>
+    </svg>
+  </div>
+
+  <!-- RESEÑAS -->
+  <section id="reviews" style="background:var(--gray-light)">
+    <div class="reviews-header reveal">
+      <div class="section-tag">Lo que dicen</div>
+      <h2 class="section-title">Reseñas Reales ❤️</h2>
+      <div class="stars-summary">
+        <span class="star-score">5.0</span>
+        <div>
+          <div class="big-stars">⭐⭐⭐⭐⭐</div>
+          <div class="star-label">en Google Maps</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Quiero recomendar este lugar con los ojos cerrados. La persona que atendió a mi perrita fue un amor completo con ella 💕 Desde el primer momento la trató con mucha paciencia, dulzura y profesionalismo. Se nota cuando alguien ama lo que hace. ¡Mil gracias! Sin duda volveremos 🐾✨</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">C</div>
+          <div>
+            <div class="reviewer-name">Catherin Gómez</div>
+            <div class="reviewer-meta">Hace 2 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Desde que llevé a mis perritos acá, ¡JAMÁS cambié de lugar! RECOMENDADÍSIMO. Los perritos duran oliendo delicioso muchos días. Lo que más amo es que les cortan muy bien las uñitas. A mi Pug lo dejan perfecto siempre y eso me encanta porque no en todos los lugares saben bañar a los pugs.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--rose),var(--amber))">D</div>
+          <div>
+            <div class="reviewer-name">Daniela Suárez Prada</div>
+            <div class="reviewer-meta">Hace 3 meses · 2 fotos</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Excelente spa para perritos. Los tratan con muchísimo cuidado, paciencia y cariño, como si fueran parte de su propia familia. Además, utilizan productos de muy buena calidad que dejan el pelaje suave, brillante y con un aroma delicioso. ¡Totalmente recomendado! 🐶✨</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--teal-dark),var(--teal))">J</div>
+          <div>
+            <div class="reviewer-name">Jader</div>
+            <div class="reviewer-meta">Hace 3 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Excelente servicio, llevé a mi cachorro a su primer baño y fueron muy pacientes, lo trataron muy bien y me lo dejaron impecable. La señora lo deja a uno estar en el lugar mientras lo bañan si uno quiere. ¡Recomiendo al 100%!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">A</div>
+          <div>
+            <div class="reviewer-name">Angel Malaver Neva</div>
+            <div class="reviewer-meta">Local Guide · 27 reseñas</div>
+            <div class="review-badge">🏅 Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <span class="review-quote">"</span>
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">Increíble atención de verdad, son muy humanos con los perritos. Excelente opción frente a precio y calidad. No encontrarás un lugar mejor en Mosquera para llevar a tu mascota.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--amber),var(--rose))">A</div>
+          <div>
+            <div class="reviewer-name">Andrés Suárez</div>
+            <div class="reviewer-meta">Hace 3 meses · 1 foto</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <span style="font-size:3rem;margin-bottom:12px;">🐾</span>
+        <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:10px;">¡Síguenos en<br>redes sociales!</div>
+        <p style="font-size:.88rem;color:rgba(255,255,255,.85);margin-bottom:22px;font-weight:300;line-height:1.6;">Mira nuestros trabajos, conoce más de nosotros y comparte el amor por tus mascotas 🐶✨</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://www.instagram.com/petglow_mosquera/" target="_blank" style="background:#fff;color:#C13584;border-radius:50px;padding:10px 20px;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#C13584"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/groups/8885833364794787/posts/25896445173307007/" target="_blank" style="background:#fff;color:#1877F2;border-radius:50px;padding:10px 20px;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+        <a href="https://www.instagram.com/reel/DUHHV0-jy65/" target="_blank" style="margin-top:14px;background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:50px;padding:8px 18px;font-size:.8rem;font-weight:500;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'">🎬 Ver nuestro Reel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIO -->
+  <section id="horario">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="reveal" style="margin-bottom:48px;">
+        <div class="section-tag">Estamos aquí para ti</div>
+        <h2 class="section-title">Horario de Atención 🕐</h2>
+        <p class="section-sub">Visítanos cuando más te convenga. Recuerda que puedes agendar tu cita por WhatsApp.</p>
+      </div>
+      <div class="horario-wrap">
+        <ul class="schedule-list reveal">
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Lunes</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Martes</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Miércoles</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Jueves</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Viernes</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-day">📅 Sábado</span>
+            <span class="schedule-time">10:30 am – 8:00 pm</span>
+          </li>
+          <li class="schedule-item sunday">
+            <span class="schedule-day">🌟 Domingo</span>
+            <span class="schedule-time">12:00 pm – 4:30 pm</span>
+          </li>
+        </ul>
+        <div class="horario-note reveal">
+          <span class="horario-note-icon">📱</span>
+          <div class="horario-note-title">¡Agenda tu cita ahora!</div>
+          <p class="horario-note-text">Escríbenos por WhatsApp y asegura el espacio para tu peludo. Respondemos rápido y te guiamos con todo ❤️</p>
+          <a href="https://wa.me/573143819089?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota%20%F0%9F%90%BE" class="btn-primary" target="_blank">
+            💬 Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" style="padding:0">
+    <div style="background:var(--brown);padding:90px 60px">
+      <div class="contacto-inner">
+        <div class="contacto-info reveal">
+          <div class="section-tag">Encuéntranos</div>
+          <h2 class="section-title">Visítanos en<br>Mosquera 📍</h2>
+          <p class="section-sub">Estamos ubicados en el corazón de Mosquera, Cundinamarca. ¡Te esperamos con los brazos abiertos!</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-item-icon">📍</span>
+              <div>
+                <div class="contact-item-label">Dirección</div>
+                <div class="contact-item-value">Cl. 21 #4b-16, Mosquera,<br>Cundinamarca, Colombia</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-icon">📞</span>
+              <div>
+                <div class="contact-item-label">WhatsApp / Teléfono</div>
+                <div class="contact-item-value">314 381 9089</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-icon">🕐</span>
+              <div>
+                <div class="contact-item-label">Horario</div>
+                <div class="contact-item-value">Lun–Sáb: 10:30 am – 8:00 pm<br>Dom: 12:00 pm – 4:30 pm</div>
+              </div>
+            </div>
+          </div>
+          <a href="https://wa.me/573143819089?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota%20%F0%9F%90%BE" class="wa-btn-contact" target="_blank">
+            <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/petglow_mosquera/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:var(--cream);border-radius:50px;padding:10px 20px;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(225,48,108,.3)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              @petglow_mosquera
+            </a>
+            <a href="https://www.facebook.com/groups/8885833364794787/posts/25896445173307007/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:var(--cream);border-radius:50px;padding:10px 20px;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(24,119,242,.3)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+        <div class="map-wrapper reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.3766!2d-74.2222836!3d4.7146900!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f794f43055c39%3A0x58ed91afd3f4548f!2sPetglow%20mosquera!5e0!3m2!1ses!2sco!4v1715000000000"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="data:image/jpeg;base64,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" alt="Petglow Logo" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" />
+        <span class="footer-logo" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--cream);">Petglow <span style="color:var(--teal)">Mosquera</span></span>
+      </div>
+      <div class="footer-copy">© 2025 Petglow Mosquera · Peluquería para Mascotas · Colombia</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="display:flex;gap:14px;">
+        <a href="https://www.instagram.com/petglow_mosquera/" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='rgba(255,255,255,.5)'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/groups/8885833364794787/posts/25896445173307007/" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#1877F2'" onmouseout="this.style.color='rgba(255,255,255,.5)'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://wa.me/573143819089" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='rgba(255,255,255,.5)'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;">
+      <div class="footer-copy" style="font-size:.72rem;opacity:.45;">Diseñado y desarrollado por</div>
+      <a href="https://jehrweb.com" target="_blank" style="color:var(--teal);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s;" onmouseover="this.style.color='#FFD580'" onmouseout="this.style.color='var(--teal)'">JehrWeb Digital Service</a>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/573143819089?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota%20%F0%9F%90%BE" class="wa-float" target="_blank" aria-label="Contactar por WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="wa-float-tooltip">💬 ¡Escríbenos!</span>
+  </a>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger
+    function toggleMenu() {
+      navbar.classList.toggle('open');
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => navbar.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
